@@ -1,4 +1,4 @@
-<title>元字周期表 — Periodic Table of Elemental Characters</title>
+<title>元字表 — Table of Elemental Characters</title>
 <style>
   @font-face {
     font-family: "Bahnschrift Custom";
@@ -85,7 +85,7 @@
   }
   ::selection { background: color-mix(in srgb, var(--hue-nature) 35%, transparent); }
 
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 24px 70px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 10px 24px 70px; }
 
   /* ---------- Header ---------- */
   .top { display: grid; gap: 10px; margin-bottom: 22px; }
@@ -117,11 +117,11 @@
   .tab.active { color: var(--ink); border-bottom-color: var(--c); font-variation-settings: "wght" 700; }
 
   /* ---------- Toolbar ---------- */
-  .toolbar { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin-bottom: 16px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin-bottom: 8px; }
   .search {
     display: flex; align-items: center; gap: 8px;
     background: var(--surface); border: 1px solid var(--border-strong); border-radius: 6px;
-    padding: 7px 11px; min-width: 220px; flex: 1 1 220px; max-width: 340px;
+    padding: 7px 11px; min-width: 110px; flex: 1 1 110px; max-width: 170px;
   }
   .search svg { flex: none; opacity: 0.55; }
   .search input { border: none; outline: none; background: transparent; color: var(--ink); font-family: var(--body-font); font-size: 13.5px; width: 100%; }
@@ -130,10 +130,9 @@
   .pill-toggle { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 999px; overflow: hidden; }
   .pill-toggle button { border: none; background: transparent; color: var(--ink-2); font-family: var(--display-font); font-size: 12px; padding: 6px 12px; cursor: pointer; font-variation-settings: "wght" 600; }
   .pill-toggle button[aria-pressed="true"] { background: var(--ink); color: var(--page); }
-  .family-desc { font-size: 13px; color: var(--ink-2); flex: 1 1 320px; }
 
   /* ---------- Breadcrumb ---------- */
-  .crumbs { display: none; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 16px; font-family: var(--display-font); font-size: 13px; }
+  .crumbs { display: none; flex-wrap: wrap; align-items: center; gap: 6px; font-family: var(--display-font); font-size: 13px; }
   .crumbs.show { display: flex; }
   .crumbs button { border: none; background: transparent; cursor: pointer; color: var(--ink-2); font-family: inherit; font-size: inherit; padding: 4px 6px; border-radius: 4px; }
   .crumbs button:hover { background: var(--surface-2); color: var(--ink); }
@@ -157,21 +156,53 @@
   .tile .bar { position: absolute; left: 5px; right: 5px; bottom: 4px; height: 3px; border-radius: 2px; background: var(--grid-line); overflow: hidden; }
   .tile .bar i { display: block; height: 100%; background: var(--c); }
   .empty-note { font-size: 13px; color: var(--muted); padding: 16px 0; }
+  .tile-placeholder {
+    flex: 1 1 100%; min-height: 58px;
+    border: 1px dashed var(--border-strong); border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    padding: 14px; text-align: center;
+    font-size: 13px; color: var(--muted);
+  }
 
-  /* ---------- Focus view: detail card + derived grid ---------- */
-  .focus { display: grid; grid-template-columns: 3fr 7fr; gap: 24px; align-items: start; }
+  /* ---------- Pinned browse area (tabs/crumbs/toolbar/element grid) ---------- */
+  .pinned-browse {
+    position: sticky; top: 0; z-index: 15;
+    background: var(--page);
+    padding-top: 6px; padding-bottom: 7px;
+    margin-bottom: 9px;
+  }
+  .tiles--pinned {
+    flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden;
+    padding-bottom: 8px;
+  }
+  .tiles--pinned .tile, .derived-col .tile { width: 48px; height: 58px; flex: none; padding: 3px 2px 6px; gap: 1px; }
+  .tiles--pinned .tile .n, .derived-col .tile .n { top: 2px; left: 3px; font-size: 8px; }
+  .tiles--pinned .tile .g, .derived-col .tile .g { font-size: 19px; }
+  .tiles--pinned .tile .p, .derived-col .tile .p { font-size: 7.5px; max-width: 42px; }
+  .tiles--pinned .tile .bar, .derived-col .tile .bar { left: 4px; right: 4px; bottom: 3px; }
+
+  /* ---------- Focus view: derived grid (left) + detail card (right) ---------- */
+  .focus { display: grid; grid-template-columns: 7fr 13fr; gap: 24px; align-items: start; }
+  .derived-col {
+    min-width: 0;
+    position: sticky; top: calc(var(--pinned-h, 0px) + 16px);
+    max-height: calc(100vh - var(--pinned-h, 0px) - 32px);
+    display: flex; flex-direction: column;
+  }
+  .derived-col .tiles { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 4px; align-content: flex-start; }
   .detail-card {
     background: var(--surface); border: 1px solid var(--border-strong); border-radius: 8px;
-    padding: 20px; display: grid; gap: 16px; position: sticky; top: 16px;
+    padding: 32px; display: grid; gap: 22px; position: sticky; top: calc(var(--pinned-h, 0px) + 16px);
+    min-height: 420px;
   }
-  .detail-card .headline { display: flex; align-items: center; gap: 14px; }
-  .detail-card .glyph { font-family: var(--cjk-serif); font-size: 52px; line-height: 1; color: var(--ink); }
-  .detail-card .py { font-family: var(--display-font); font-size: 17px; font-variation-settings: "wght" 700; color: var(--ink); }
-  .detail-card .mean { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; }
-  .detail-card .factrow { display: flex; justify-content: space-between; font-size: 12.5px; border-top: 1px solid var(--border); padding-top: 10px; }
+  .detail-card .headline { display: flex; align-items: center; gap: 20px; }
+  .detail-card .glyph { font-family: var(--cjk-serif); font-size: 72px; line-height: 1; color: var(--ink); }
+  .detail-card .py { font-family: var(--display-font); font-size: 21px; font-variation-settings: "wght" 700; color: var(--ink); }
+  .detail-card .mean { font-size: 14px; color: var(--ink-2); margin-top: 4px; }
+  .detail-card .factrow { display: flex; justify-content: space-between; font-size: 13.5px; border-top: 1px solid var(--border); padding-top: 14px; }
   .detail-card .factrow .k { color: var(--muted); font-family: var(--display-font); font-size: 11px; letter-spacing: .03em; text-transform: uppercase; }
   .detail-card .factrow .v { color: var(--ink); font-variant-numeric: tabular-nums; }
-  .detail-card .built-from { border-top: 1px solid var(--border); padding-top: 12px; }
+  .detail-card .built-from { border-top: 1px solid var(--border); padding-top: 16px; }
   .detail-card .built-from .label { font-family: var(--display-font); font-size: 11px; letter-spacing: .03em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
   .partchips { display: flex; flex-wrap: wrap; gap: 6px; }
   .partchip {
@@ -181,7 +212,7 @@
   .partchip .slot { font-family: var(--display-font); font-size: 9px; color: var(--muted); }
   .partchip .g { font-family: var(--cjk-serif); font-size: 18px; color: var(--ink); }
   .partchip:hover { border-color: var(--hue-nature); }
-  .resources { border-top: 1px solid var(--border); padding-top: 12px; }
+  .resources { border-top: 1px solid var(--border); padding-top: 16px; }
   .resources .label { font-family: var(--display-font); font-size: 11px; letter-spacing: .03em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
   .resources a {
     display: inline-block; font-size: 12px; color: var(--ink-2); text-decoration: none;
@@ -189,7 +220,7 @@
   }
   .resources a:hover { border-color: var(--hue-nature); color: var(--ink); }
   .coming-soon {
-    border-top: 1px dashed var(--border); padding-top: 12px; font-size: 11.5px; color: var(--muted);
+    border-top: 1px dashed var(--border); padding-top: 16px; font-size: 12px; color: var(--muted);
   }
 
   .derived-head { font-family: var(--display-font); font-size: 13px; color: var(--ink-2); margin-bottom: 10px; }
@@ -203,6 +234,9 @@
   @media (max-width: 720px) {
     .focus { grid-template-columns: 1fr; }
     .detail-card { position: static; order: -1; }
+    .derived-col { position: static; max-height: none; }
+    .derived-col .tiles { overflow: visible; }
+    .pinned-browse { position: static; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
@@ -210,28 +244,24 @@
 </style>
 
 <div class="wrap">
-  <div class="top">
-    <div class="eyebrow">Zi-Matrix research · arXiv:2502.19428</div>
-    <h1>元字周期表<small>Periodic Table of Elemental Characters — browse by family, drill into any character</small></h1>
-  </div>
+  <div class="pinned-browse" id="pinned-browse">
+    <div class="tabs" id="tabs"></div>
 
-  <div class="tabs" id="tabs"></div>
+    <div id="browse-grid"></div>
 
-  <div class="crumbs" id="crumbs"></div>
-
-  <div class="toolbar" id="toolbar">
-    <label class="search">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-      <input id="search" type="text" placeholder="Search character, pinyin, or meaning…" autocomplete="off" />
-    </label>
-    <div class="sortgroup">
-      Order by
-      <span class="pill-toggle">
-        <button type="button" data-sort="freq" aria-pressed="true">Leverage</button>
-        <button type="button" data-sort="strokes" aria-pressed="false">Strokes</button>
-      </span>
+    <div class="toolbar" id="toolbar">
+      <label class="search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="search" type="text" placeholder="Search character, pinyin, or meaning…" autocomplete="off" />
+      </label>
+      <div class="sortgroup">
+        <span class="pill-toggle">
+          <button type="button" data-sort="freq" aria-pressed="true">Leverage</button>
+          <button type="button" data-sort="strokes" aria-pressed="false">Strokes</button>
+        </span>
+      </div>
+      <div class="crumbs" id="crumbs"></div>
     </div>
-    <div class="family-desc" id="family-desc"></div>
   </div>
 
   <div id="content"></div>
@@ -332,6 +362,18 @@ function renderCrumbs() {
   });
 }
 
+function selectZi(zi) {
+  // keep the top family tab/grid in sync with whatever character is actually
+  // being viewed - without this, drilling into a compound from a different
+  // family than the one currently browsed leaves the tab bar pointing at the
+  // wrong family, so the grid up top looks disconnected ("disappeared") from
+  // the character the detail card is now showing.
+  const blk = ELEMENT_BLOCK.get(zi);
+  if (blk) activeBlock = blk;
+  path.push(zi);
+  render();
+}
+
 function matchesQuery(zi) {
   if (!query) return true;
   const q = query.toLowerCase();
@@ -365,15 +407,13 @@ function makeTile(zi, hueVarOrNull, options = {}) {
     ${barHtml}
   `;
   btn.setAttribute("aria-label", `${zi}, ${py || ""}, ${mean || "no gloss"}`);
-  btn.addEventListener("click", () => { path.push(zi); render(); });
+  btn.addEventListener("click", () => selectZi(zi));
   return btn;
 }
 
 function renderBrowseGrid() {
-  const container = document.getElementById("content");
+  const container = document.getElementById("browse-grid");
   container.innerHTML = "";
-  const meta = BLOCK_META[activeBlock];
-  document.getElementById("family-desc").textContent = meta.desc;
 
   let items = ELEMENTS.filter(e => e.block === activeBlock);
   items = items.filter(e => matchesQuery(e.zi));
@@ -388,13 +428,12 @@ function renderBrowseGrid() {
     return;
   }
   const tiles = document.createElement("div");
-  tiles.className = "tiles";
+  tiles.className = "tiles tiles--pinned";
   items.forEach(e => tiles.appendChild(makeTile(e.zi, BLOCK_META[e.block].hue, { freq: e.freq })));
   container.appendChild(tiles);
 }
 
 function renderFocusView() {
-  document.getElementById("family-desc").textContent = "";
   const zi = path[path.length - 1];
   const { py, mean, strokes } = zinfo(zi);
   const slots = DECOMP[zi];
@@ -441,11 +480,12 @@ function renderFocusView() {
     <div class="coming-soon">Phrases, idioms, and example sentences for this character — not yet generated (pending the SPL/LLM content pipeline).</div>
   `;
   card.querySelectorAll(".partchip").forEach(chip => {
-    chip.addEventListener("click", () => { path.push(chip.dataset.zi); render(); });
+    chip.addEventListener("click", () => selectZi(chip.dataset.zi));
   });
 
   // ---- derived grid ----
   const right = document.createElement("div");
+  right.className = "derived-col";
   const head = document.createElement("div");
   head.className = "derived-head";
   head.innerHTML = derived.length
@@ -453,27 +493,49 @@ function renderFocusView() {
     : `No characters in this dataset build on ${zi} — it's a leaf here.`;
   right.appendChild(head);
 
+  // Always keep the grid area itself present - even for a leaf node or a
+  // search with no matches - so the compound-char panel never just vanishes
+  // into bare text; it shows a placeholder tile instead of real ones.
   const filtered = derived.filter(matchesQuery);
-  if (derived.length && !filtered.length) {
-    right.innerHTML += '<p class="empty-note">No matches for that search among them.</p>';
-  } else if (filtered.length) {
-    const tiles = document.createElement("div");
-    tiles.className = "tiles";
+  const tiles = document.createElement("div");
+  tiles.className = "tiles";
+  if (filtered.length) {
     filtered.forEach(d => tiles.appendChild(makeTile(d, ELEMENT_BLOCK.get(d) ? BLOCK_META[ELEMENT_BLOCK.get(d)].hue : null)));
-    right.appendChild(tiles);
+  } else {
+    const placeholder = document.createElement("div");
+    placeholder.className = "tile-placeholder";
+    placeholder.textContent = derived.length
+      ? "No matches for that search among them."
+      : "This character is a leaf — nothing else in this dataset is built from it.";
+    tiles.appendChild(placeholder);
   }
+  right.appendChild(tiles);
 
   focus.appendChild(right);
   focus.appendChild(card);
   container.appendChild(focus);
 }
 
+function syncPinnedHeight() {
+  const h = document.getElementById("pinned-browse").offsetHeight;
+  document.documentElement.style.setProperty("--pinned-h", `${h}px`);
+}
+
 function render() {
   buildTabs();
   renderCrumbs();
-  if (path.length) renderFocusView();
-  else renderBrowseGrid();
+  renderBrowseGrid();
+
+  const contentEl = document.getElementById("content");
+  if (path.length) {
+    renderFocusView();
+  } else {
+    contentEl.innerHTML = '<p class="empty-note">Select a character above to see its full decomposition and everything built from it.</p>';
+  }
+  syncPinnedHeight();
 }
+
+window.addEventListener("resize", syncPinnedHeight);
 
 document.getElementById("search").addEventListener("input", e => { query = e.target.value.trim(); render(); });
 document.querySelectorAll(".sortgroup button").forEach(btn => {
