@@ -4,6 +4,42 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 this repository. This is the **base template** — a derived app should keep this file's
 skeleton and fill in domain-specific facts (domain list, level defaults, branding).
 
+## This app: cb-elemental-chars
+
+Domain app for the 462 elemental Chinese characters (元字) from the ZiNets research
+(arXiv:2502.19428). Sibling to `cb-zinets` (idiom phrases via concept graph), forked from
+this same `concept-book-base` template on 2026-12-30.
+
+**Status: scaffold only.** Not yet installed or run — the `spl123` conda env / FastAPI
+backend have not been set up on this (Windows) machine; that happens on Ubuntu next.
+`public/domains/catalog.json` is still `[]` — no domain content generated yet.
+
+**Key intended difference from the base template and from `cb-zinets`:** this app's
+top-level navigation is a **category-grouped periodic-table grid**, not the graph/Graph-IDE
+page described below. Elemental characters are a flat primitive set grouped by meaning
+(nature, animal, plant, human, math, society, abstract, radical), not a phrase-decomposition
+tree, so a force-directed graph is the wrong shape for level 1/2 navigation here. The
+`ContentPanel`/detail view is kept conceptually (tabs, generate/resources), but the card
+occupies the right ~70% of the panel (not a fixed sidebar width) since the character detail
+card is expected to carry more content than a typical concept-book TOC entry.
+
+A static, content-only prototype of the intended grid + recursive detail-card interaction
+(built from `t_zi`/`t_zi_part` decomposition data only, no live generation) is checked in at
+`docs/periodic-table-prototype.html` — open it directly in a browser. It validates: category
+tabs, leverage-sorted element grid, and a detail card (right, 70% width) + "built with this"
+grid (left, 30%) that recurses arbitrarily deep into the real compound-character graph, with
+breadcrumbs back up. No phrase/idiom/sentence content — that's explicitly deferred to once
+the SPL pipeline below is wired up for this domain.
+
+**Not yet done (left for the Ubuntu phase):**
+- `npm install` / first `npm run dev` smoke test; backend smoke test
+- Write a `t_ele_zi`/`t_zi_part` → `catalog.json` generator (mirroring `cb-zinets`'s
+  `scripts/zinets_to_graph.py`, grid-shaped instead of graph-shaped)
+- Port the prototype's grid/card/breadcrumb interaction into real `src/` components,
+  replacing `GraphViewer`/`pages/Domain.js`'s graph half (`ContentPanel` likely still applies)
+
+## Base template docs (below)
+
 ## Commands
 
 ```bash

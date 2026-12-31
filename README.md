@@ -1,4 +1,31 @@
-# concept-book-base
+# cb-elemental-chars
+
+ConceptBook domain app for the 462 elemental Chinese characters (元字) from the ZiNets
+research (Wen G. Gong, *A New Exploration into Chinese Characters*,
+[arXiv:2502.19428](https://arxiv.org/abs/2502.19428)). Sibling to
+[`cb-zinets`](https://github.com/digital-duck/cb-zinets) (idiom-based learning via concept
+graphs), forked from this `concept-book-base` template — but navigated as a
+**category-grouped periodic table** of elements instead of a force-directed graph, since
+elemental characters are a flat primitive set grouped by meaning, not a phrase-decomposition
+tree. See `CLAUDE.md` for the specifics.
+
+## Status (2026-12-30)
+
+**Scaffold only.** Forked from `concept-book-base`, renamed, not yet installed or run — the
+backend (SPL / FastAPI, `spl123` conda env) will be set up on Ubuntu, not this machine.
+
+A static prototype of the intended grid + recursive detail-card interaction (built from
+existing `t_zi`/`t_zi_part` decomposition data only, no live LLM generation) is checked in at
+[`docs/periodic-table-prototype.html`](docs/periodic-table-prototype.html) — open it directly
+in a browser, no server needed.
+
+**Next (on Ubuntu):** `npm install` / first `npm run dev` + backend smoke test; write the
+`t_ele_zi`/`t_zi_part` → `catalog.json` generator; port the prototype's grid/card/breadcrumb
+interaction into real `src/` components in place of the graph half of `pages/Domain.js`.
+
+---
+
+# concept-book-base (template, below)
 
 Template repo for concept-book apps — a web portal for exploring a knowledge domain
 through an interactive concept graph, powered by the [SPL.py](https://github.com/digital-duck/SPL.py)
